@@ -1,0 +1,33 @@
+# 10 real evaluation questions for the retrieval de-risk spike.
+# `gold` lists the corpus filename(s) that actually hold the answer.
+# A retrieval is a HIT if any gold doc appears in the top-k retrieved chunks.
+- id: q1
+  question: "How long is a password reset link valid for?"
+  gold: [help_password_reset.md]
+- id: q2
+  question: "Can SSO users reset their password from the login screen?"
+  gold: [help_password_reset.md, help_sso_setup.md]
+- id: q3
+  question: "What happens to my workspace if a payment fails?"
+  gold: [help_billing_invoices.md, changelog_2025_q1.md]
+- id: q4
+  question: "Can I get a refund on an annual plan I just bought?"
+  gold: [help_refund_policy.md, changelog_2025_q2.md]
+- id: q5
+  question: "What is the API rate limit on the Business plan?"
+  gold: [help_seats_and_plans.md, changelog_2025_q2.md]
+- id: q6
+  question: "How do I verify a webhook came from Northwind?"
+  gold: [help_webhooks.md]
+- id: q7
+  question: "Can an order be cancelled after it has shipped?"
+  gold: [help_order_lookup.md, help_returns_rma.md]
+- id: q8
+  question: "How do I start a return and how long do I have?"
+  gold: [help_returns_rma.md]
+- id: q9
+  question: "What uptime does the Enterprise SLA guarantee and what are the credits?"
+  gold: [policy_sla.md]
+- id: q10
+  question: "Which regions can I store my data in and how fast are deletion requests handled?"
+  gold: [policy_privacy.md, help_data_export.md]
