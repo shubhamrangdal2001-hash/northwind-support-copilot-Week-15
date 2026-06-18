@@ -1,0 +1,23 @@
+%% Northwind Support Copilot - Architecture (v1)
+%% Editable mermaid source. Open in Cloudairy AI Diagram or any mermaid renderer.
+flowchart LR
+  subgraph INGEST["Offline ingestion (batch)"]
+    DOCS["Source docs\nhelp / changelog / policy"] --> CHUNK["Chunker\n(recursive / semantic)"]
+    CHUNK --> EMBED["Embedder\ntext-embedding-3-small"]
+    EMBED --> VDB[("Chroma\nvector store")]
+  end
+
+  subgraph SERVE["Online serving (per query)"]
+    AGENT(["Support agent\nquestion"]) --> ORCH["API / Orchestrator"]
+    ORCH --> RET["Retriever\ntop-k + metadata filter"]
+    RET -->|k-NN query| VDB
+    RET --> PROMPT["Prompt assembly\ncontext + citation slots"]
+    PROMPT --> LLM["LLM\nanswer + citations"]
+    LLM --> GUARD["Grounding check\n+ guardrails"]
+    GUARD -->|grounded answer + citations| AGENT
+    GUARD -->|bounded action| ACTION["Draft reply /\nOrder lookup"]
+    ACTION --> ORDERAPI["Order API (mock)\nGET /v1/orders/{id}"]
+  end
+
+  EVAL["Offline eval + telemetry\nhit-rate, groundedness, p95, cost"] -.observes.-> SERVE
+  EVAL -.observes.-> VDB
