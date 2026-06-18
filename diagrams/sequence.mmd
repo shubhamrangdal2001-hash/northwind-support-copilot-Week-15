@@ -1,0 +1,27 @@
+%% Northwind Support Copilot - Request sequence
+%% Editable mermaid source. Open in Cloudairy AI Diagram or any mermaid renderer.
+sequenceDiagram
+    autonumber
+    actor Agent as Support agent
+    participant Orch as Orchestrator
+    participant Ret as Retriever
+    participant Chroma as Chroma
+    participant LLM as LLM
+    participant Order as Order API (mock)
+
+    Agent->>Orch: Ask question
+    Orch->>Ret: embed(question) + retrieve(k)
+    Ret->>Chroma: k-NN search
+    Chroma-->>Ret: top-k chunks + sources
+    Ret-->>Orch: ranked context
+    alt retrieval confidence >= threshold
+        Orch->>LLM: prompt(context, question)
+        LLM-->>Orch: draft answer + citations
+        opt bounded action requested
+            Orch->>Order: GET /v1/orders/{id}
+            Order-->>Orch: order status
+        end
+        Orch-->>Agent: grounded answer + citations (+ action result)
+    else low confidence / no citation
+        Orch-->>Agent: refuse + escalate to human
+    end
